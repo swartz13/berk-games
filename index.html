@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>Berk Games</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Berk Games">
+    <meta name="theme-color" content="#150A2E">
+    <link rel="icon" href="img/icon.png">
+    <link rel="apple-touch-icon" href="img/icon.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <section id="home" class="screen"></section>
+    <section id="play" class="screen"><div id="stage"></div></section>
+    <div id="sheet" class="sheet-wrap"></div>
+    <div id="toast" class="toast"></div>
+    <div id="rotate" class="rotate-tip"><div><div class="rotate-ph">📱</div><b>Telefonu yan çevir</b><small>Bu oyun yatay oynanıyor</small></div></div>
+
+    <script src="js/core/core.js"></script>
+    <script src="js/games/candy/model.js"></script>
+    <script src="js/games/candy/art.js"></script>
+    <script src="js/games/candy/levels.js"></script>
+    <script src="js/games/candy/candy.js"></script>
+    <script src="js/games/block.js"></script>
+    <script src="js/games/tetris.js"></script>
+    <script src="js/games/fruit.js"></script>
+    <script src="js/games/snake.js"></script>
+    <script src="js/games/shooter.js"></script>
+    <script src="js/games/knife.js"></script>
+    <script src="js/games/bricks.js"></script>
+    <script src="js/games/flappy.js"></script>
+    <script src="js/games/hockey.js"></script>
+    <script src="js/games/mines.js"></script>
+    <script src="js/games/sudoku.js"></script>
+    <script src="js/games/ballsort.js"></script>
+    <script src="js/games/bubble.js"></script>
+    <script src="js/games/stack.js"></script>
+    <script src="js/games/helix.js"></script>
+    <script src="js/games/mahjong.js"></script>
+    <script src="js/games/word_list.js"></script>
+    <script src="js/games/word_levels.js"></script>
+    <script src="js/games/word.js"></script>
+    <script src="js/games/dama.js"></script>
+    <script src="js/games/chess.js"></script>
+    <script src="js/games/okey.js"></script>
+    <script src="js/lib/matter.min.js"></script>
+    <script src="js/games/birds.js"></script>
+    <script src="js/lib/three.min.js"></script>
+    <script src="js/games/rubik.js"></script>
+    <script src="js/games/bees.js"></script>
+    <!--GAMES-->
+    <script src="js/app.js"></script>
+<script>
+if (!window.AndroidBridge && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+// Çevrimdışı önbellek (sadece iPhone/tarayıcı sürümü) — tools/gen_sw.py üretir
+const V = 'berkgames-2.8.0';
+const FILES = [
+ "./css/app.css",
+ "./fonts/Fredoka-500.ttf",
+ "./fonts/Fredoka-600.ttf",
+ "./fonts/Fredoka-700.ttf",
+ "./fonts/Fredoka-OFL.txt",
+ "./img/icon.png",
+ "./index.html",
+ "./js/app.js",
+ "./js/core/core.js",
+ "./js/games/ballsort.js",
+ "./js/games/bees.js",
+ "./js/games/birds.js",
+ "./js/games/block.js",
+ "./js/games/bricks.js",
+ "./js/games/bubble.js",
+ "./js/games/candy/art.js",
+ "./js/games/candy/candy.js",
+ "./js/games/candy/levels.js",
+ "./js/games/candy/model.js",
+ "./js/games/chess.js",
+ "./js/games/dama.js",
+ "./js/games/flappy.js",
+ "./js/games/fruit.js",
+ "./js/games/helix.js",
+ "./js/games/hockey.js",
+ "./js/games/knife.js",
+ "./js/games/mahjong.js",
+ "./js/games/mines.js",
+ "./js/games/okey.js",
+ "./js/games/rubik.js",
+ "./js/games/shooter.js",
+ "./js/games/snake.js",
+ "./js/games/stack.js",
+ "./js/games/sudoku.js",
+ "./js/games/tetris.js",
+ "./js/games/word.js",
+ "./js/games/word_levels.js",
+ "./js/games/word_list.js",
+ "./js/lib/matter.min.js",
+ "./js/lib/three.min.js",
+ "./manifest.json"
+];
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(['./', ...FILES])).then(() => self.skipWaiting())); });
+self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('fetch', (e) => { e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((r) => r || fetch(e.request))); });
